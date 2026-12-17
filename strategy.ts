@@ -1,3 +1,11 @@
+// Seventh Wind — deterministic pump.fun paper-sprint strategy.
+// Shape: broad fresh buying (many distinct wallets, inflow accelerating
+// into the newer half of a short window) earns a small first ticket;
+// winners are pressed in fixed steps, gains banked in halves once flow
+// cools, and every exit is mechanical. Tiny probe round trips keep the
+// coin count above the guardrail line. No clock, no randomness: every
+// decision is a pure function of the batches seen so far, with mint-id
+// tie-breaks so replays reproduce byte for byte.
 import type { Batch, Bot, BotState, OrderInput, TradeEventRecord } from './vendor/makefun-bot.ts';
 
 export interface Params {
@@ -45,6 +53,9 @@ export interface Params {
   sellSlippageBps: number;
 }
 
+// Champion parameters, unchanged: the 15-buyer gate is what keeps main
+// losers at zero on the dev window, and the step-press sizing captures
+// runner coins without chasing dead windows beyond probe cost.
 export const DEFAULT_PARAMS: Params = {
   windowSlots: 30,
   minNetInflowSol: 2.5,
